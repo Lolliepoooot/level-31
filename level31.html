@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Justin Boin at Level 31</title>
+  <style>
+    :root{
+      --bg:#140607;
+      --panel:#24090d;
+      --panel-2:#330d13;
+      --accent:#a3122a;
+      --accent-2:#d62b48;
+      --text:#ffe7ea;
+      --muted:#d5a7af;
+      --gold:#ffd166;
+      --good:#7cff9a;
+      --danger:#ff7b91;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:24px;
+      --app-height:85dvh;
+    }
+
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      padding:0;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      background:#0d0304;
+    }
+
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, rgba(214,43,72,.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(163,18,42,.18), transparent 25%),
+        linear-gradient(180deg, #0e0405 0%, #170708 50%, #0d0304 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    #bf-bday-game{
+      width:100%;
+      height:var(--app-height);
+      overflow:hidden;
+      padding:12px;
+    }
+
+    .wrap{
+      width:min(1400px, 100%);
+      height:100%;
+      margin:0 auto;
+    }
+
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:24px;
+      overflow:hidden;
+      position:relative;
+      height:calc(var(--app-height) - 24px);
+    }
+
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.04), transparent 20%),
+        radial-gradient(circle at 85% 0%, rgba(214,43,72,.07), transparent 20%);
+      pointer-events:none;
+    }
+
+    .screen{display:none;height:100%}
+    .screen.active{display:block}
+
+    .center{
+      display:grid;
+      place-items:center;
+      text-align:center;
+      height:100%;
+    }
+
+    h1,h2,h3{
+      margin:0 0 12px;
+      line-height:1.05;
+      position:relative;
+      z-index:1;
+    }
+
+    h1{
+      font-size:clamp(2rem, 4.8vw, 4.2rem);
+      letter-spacing:-.03em;
+    }
+
+    h2{
+      font-size:clamp(1.5rem, 2.8vw, 2.4rem);
+    }
+
+    h3{
+      font-size:1.2rem;
+    }
+
+    p{
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.5;
+      margin:0 0 14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .big{
+      font-size:1.15rem;
+      max-width:820px;
+      margin:0 auto 18px;
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:center;
+      margin-top:20px;
+      position:relative;
+      z-index:1;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:1rem;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(180deg,var(--accent-2),var(--accent));
+      color:white;
+      box-shadow:0 10px 24px rgba(163,18,42,.25);
+    }
+
+    .btn-primary:hover{transform:translateY(-2px) scale(1.01)}
+
+    .btn-secondary{
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .btn-secondary:hover{transform:translateY(-2px)}
+
+    .chaos{
+      display:inline-block;
+      padding:.2em .55em;
+      border-radius:999px;
+      background:rgba(255,209,102,.12);
+      color:var(--gold);
+      font-weight:800;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      font-size:.78rem;
+      margin-bottom:16px;
+      position:relative;
+      z-index:1;
+    }
+
+    .photo-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .photo{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      overflow:hidden;
+      min-height:0;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    .photo img{
+      display:block;
+      width:100%;
+      aspect-ratio:1 / 1;
+      object-fit:cover;
+      pointer-events:none;
+      user-drag:none;
+      -webkit-user-drag:none;
+      -webkit-touch-callout:none;
+    }
+
+    .photo .label{
+      padding:12px;
+      font-weight:700;
+      color:#fff4f6;
+      background:rgba(0,0,0,.16);
+    }
+
+    .game-list{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .game-option{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:18px;
+      text-align:left;
+    }
+
+    .game-option h3{margin-bottom:8px}
+    .game-option p{font-size:.96rem; min-height:76px}
+    .game-option button{width:100%}
+
+    .hud{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+      margin:0 0 12px;
+      position:relative;
+      z-index:1;
+    }
+
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      color:#fff4f6;
+      font-weight:700;
+    }
+
+    .game-shell{
+      position:relative;
+      z-index:1;
+    }
+
+    canvas{
+      width:100%;
+      height:calc(var(--app-height) - 290px);
+      display:block;
+      margin:0 auto;
+      background:#120406;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      position:relative;
+      z-index:1;
+      touch-action:none;
+    }
+
+    .instructions{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+      margin:14px 0 20px;
+      position:relative;
+      z-index:1;
+    }
+
+    .present-box{
+      margin:24px auto 0;
+      width:min(300px,80vw);
+      aspect-ratio:1/1;
+      border-radius:28px;
+      background:linear-gradient(180deg,#a3122a,#6d0d1d);
+      position:relative;
+      box-shadow:0 20px 40px rgba(0,0,0,.28);
+    }
+
+    .present-box:before, .present-box:after{
+      content:"";
+      position:absolute;
+      background:var(--gold);
+    }
+
+    .present-box:before{
+      width:18%;
+      height:100%;
+      left:41%;
+      top:0;
+    }
+
+    .present-box:after{
+      height:18%;
+      width:100%;
+      left:0;
+      top:41%;
+    }
+
+    .present-lid{
+      position:absolute;
+      inset:-8% -4% auto -4%;
+      height:30%;
+      background:linear-gradient(180deg,#bf1733,#7f1023);
+      border-radius:24px;
+      border:2px solid rgba(255,255,255,.08);
+    }
+
+    .small{
+      font-size:.92rem;
+      color:#f3c6cc;
+      opacity:.9;
+    }
+
+    .player-chip{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      position:relative;
+      z-index:1;
+      margin-top:6px;
+    }
+
+    .player-chip img{
+      width:34px;
+      height:34px;
+      object-fit:contain;
+      border-radius:50%;
+      background:rgba(255,255,255,.06);
+      padding:4px;
+      pointer-events:none;
+      user-drag:none;
+      -webkit-user-drag:none;
+    }
+
+    .event-toast{
+      position:absolute;
+      top:88px;
+      right:24px;
+      z-index:10;
+      max-width:420px;
+      padding:15px 18px;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,209,102,.2), rgba(163,18,42,.22));
+      border:1px solid rgba(255,209,102,.35);
+      color:#fff5d6;
+      font-weight:700;
+      box-shadow:0 12px 24px rgba(0,0,0,.28);
+      opacity:0;
+      transform:translateY(-12px) scale(.96);
+      transition:.28s ease;
+      pointer-events:none;
+    }
+
+    .event-toast.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    .mobile-controls{
+      display:none;
+      margin-top:12px;
+      position:relative;
+      z-index:2;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    .controls-grid{
+      display:grid;
+      grid-template-columns:repeat(3,70px);
+      grid-template-rows:repeat(3,58px);
+      gap:10px;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .control-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:18px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-size:1.25rem;
+      font-weight:800;
+      min-height:58px;
+      touch-action:manipulation;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+    }
+
+    .control-btn:active,
+    .control-btn.pressed{
+      transform:scale(.97);
+      background:rgba(214,43,72,.28);
+    }
+
+    .jump-btn{
+      width:96px;
+      justify-self:center;
+    }
+
+    .empty{
+      visibility:hidden;
+    }
+
+    .match-wrap{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      position:relative;
+      z-index:1;
+    }
+
+    .match-top{
+      text-align:center;
+    }
+
+    .match-grid{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:14px;
+      flex:1;
+      min-height:0;
+    }
+
+    .match-card{
+      position:relative;
+      border-radius:18px;
+      min-height:110px;
+      cursor:pointer;
+      perspective:1000px;
+      border:none;
+      background:transparent;
+      padding:0;
+    }
+
+    .match-card-inner{
+      position:absolute;
+      inset:0;
+      transition:transform .45s ease;
+      transform-style:preserve-3d;
+    }
+
+    .match-card.flipped .match-card-inner,
+    .match-card.matched .match-card-inner{
+      transform:rotateY(180deg);
+    }
+
+    .match-face{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      backface-visibility:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:12px;
+      font-weight:800;
+      font-size:.95rem;
+      line-height:1.2;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+    }
+
+    .match-front{
+      background:linear-gradient(180deg,#4a1019,#2b0b10);
+      color:#ffd166;
+    }
+
+    .match-back{
+      background:linear-gradient(180deg,#c32744,#811428);
+      color:white;
+      transform:rotateY(180deg);
+    }
+
+    .match-card.matched .match-back{
+      background:linear-gradient(180deg,#3ba85d,#1f6b39);
+      color:#f4fff7;
+    }
+
+    .match-note{
+      text-align:center;
+      font-size:.95rem;
+      color:#f3c6cc;
+      min-height:24px;
+    }
+
+    @media (max-width: 850px){
+      #bf-bday-game{padding:10px}
+      .card{height:calc(var(--app-height) - 20px); padding:16px}
+      .photo-grid,.game-list{grid-template-columns:1fr}
+      .game-option p{min-height:auto}
+      canvas{height:calc(var(--app-height) - 440px)}
+      h1{font-size:clamp(1.8rem, 8vw, 3rem)}
+      h2{font-size:clamp(1.25rem, 5vw, 2rem)}
+      .big{font-size:1rem}
+      p{font-size:.96rem}
+      .event-toast{top:76px; right:16px; left:16px; max-width:none}
+      .mobile-controls{display:block}
+      .match-grid{
+        grid-template-columns:repeat(3, minmax(0,1fr));
+        gap:10px;
+      }
+      .match-card{
+        min-height:86px;
+      }
+      .match-face{
+        font-size:.82rem;
+        padding:8px;
+      }
+
+      /* mobile fix for memories screen */
+      #screen-memories .card{
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+        gap:10px;
+        overflow:hidden;
+      }
+
+      #screen-memories h2{
+        margin-bottom:6px;
+      }
+
+      #screen-memories p{
+        margin-bottom:8px;
+        font-size:.9rem;
+        line-height:1.35;
+      }
+
+      #screen-memories .photo-grid{
+        grid-template-columns:repeat(3, 1fr);
+        gap:8px;
+        margin-top:8px;
+        flex:1;
+        min-height:0;
+        align-items:start;
+      }
+
+      #screen-memories .photo{
+        border-radius:14px;
+        overflow:hidden;
+      }
+
+      #screen-memories .photo img{
+        aspect-ratio:1 / 1;
+        max-height:120px;
+        object-fit:cover;
+      }
+
+      #screen-memories .photo .label{
+        padding:8px 6px;
+        font-size:.72rem;
+        line-height:1.15;
+        text-align:center;
+      }
+
+      #screen-memories .btn-row{
+        margin-top:10px;
+        flex-shrink:0;
+        position:relative;
+        z-index:2;
+      }
+
+      #screen-memories .btn-row button{
+        padding:12px 18px;
+        font-size:.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="bf-bday-game"></div>
+
+  <script>
+  (() => {
+    const app = document.getElementById('bf-bday-game');
+
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+
+    const state = {
+      currentScreen: 'welcome',
+      chosenGame: null,
+      imageBaby: 'https://justinisvandaag31.online/wp-content/uploads/2026/03/1.jpg',
+      imageYoung: 'https://justinisvandaag31.online/wp-content/uploads/2026/03/2.jpg',
+      imageAdult: 'https://justinisvandaag31.online/wp-content/uploads/2026/03/3.jpg',
+      playerSprite: 'https://justinisvandaag31.online/wp-content/uploads/2026/03/cropped-ChatGPT-Image-Mar-21-2026-03_12_24-PM.png',
+      chaserSprite: 'https://justinisvandaag31.online/wp-content/uploads/2026/03/ChatGPT-Image-Mar-21-2026-07_35_40-PM-e1774118195479.png',
+      bfName: 'mijn schat',
+      playerName: 'Justin the PureUnrealest',
+      petName: 'Justin the PureUnrealest',
+      age: 31,
+      presentText: 'Birthday surprise unlocked 🎁',
+      memoryEvents: [
+        'Dit jaar werd je geboren...',
+        'Voeg hier je tweede belangrijke moment toe...',
+        'Voeg hier je derde belangrijke moment toe...'
+      ]
+    };
+
+    app.innerHTML = `
+      <div class="wrap">
+        <div class="screen active" id="screen-welcome">
+          <div class="card center">
+            <div>
+              <div class="chaos">chaotic birthday mode activated</div>
+              <h1>Happy ${state.age}st Birthday, ${state.bfName} ❤️</h1>
+              <p class="big">
+                Welcome, ${state.petName}. This is your dramatic, dark-red, slightly unhinged birthday adventure.
+              </p>
+              <div class="player-chip">
+                <img src="${state.playerSprite}" alt="player sprite" draggable="false">
+                <span>${state.playerName}</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn-primary" data-next="memories">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-memories">
+          <div class="card">
+            <div>
+              <div class="chaos">level 1: nostalgia attack</div>
+              <h2>Your glow-up through the ages</h2>
+              <p>From tiny legend to teenage chaos to final form.</p>
+            </div>
+
+            <div class="photo-grid">
+              <div class="photo">
+                <img src="${state.imageBaby}" alt="Baby photo" draggable="false">
+                <div class="label">Tiny Legend</div>
+              </div>
+              <div class="photo">
+                <img src="${state.imageYoung}" alt="Young photo" draggable="false">
+                <div class="label">Teenage Chaos</div>
+              </div>
+              <div class="photo">
+                <img src="${state.imageAdult}" alt="Adult photo" draggable="false">
+                <div class="label">Final Form</div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-secondary" data-back="welcome">Back</button>
+              <button class="btn-primary" data-next="ready">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-ready">
+          <div class="card center">
+            <div>
+              <div class="chaos">boss question</div>
+              <h2>Ready to play a game, ${state.petName}?</h2>
+              <p class="big">
+                Beat one mini-game and unlock your birthday victory screen... and your present.
+              </p>
+              <div class="btn-row">
+                <button class="btn-secondary" data-back="memories">Back</button>
+                <button class="btn-primary" data-next="select">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-select">
+          <div class="card">
+            <div class="chaos">choose your chaos</div>
+            <h2>Select a game</h2>
+            <div class="game-list">
+              <div class="game-option">
+                <h3>1. Candle Run</h3>
+                <p>Collect all 31 birthday cakes while avoiding the chaos around you.</p>
+                <button class="btn-primary" data-game="collector">Choose this game</button>
+              </div>
+              <div class="game-option">
+                <h3>2. Memory Jump</h3>
+                <p>Jump across the level, hit special boxes, and reveal important past-year moments.</p>
+                <button class="btn-primary" data-game="platform">Choose this game</button>
+              </div>
+              <div class="game-option">
+                <h3>3. Charm Match Challenge</h3>
+                <p>Flip cards, match the pairs, and finish before time runs out.</p>
+                <button class="btn-primary" data-game="match">Choose this game</button>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-secondary" data-back="ready">Back</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-instructions">
+          <div class="card">
+            <div class="chaos">read this or wildly improvise</div>
+            <h2 id="instruction-title">Game Instructions</h2>
+            <div class="instructions" id="instruction-body"></div>
+            <div class="btn-row">
+              <button class="btn-secondary" data-back="select">Back</button>
+              <button class="btn-primary" id="start-game-btn">Start Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-game">
+          <div class="card">
+            <div class="hud">
+              <div class="pill" id="hud-title">Game</div>
+              <div class="pill" id="hud-status">Status: Chaos</div>
+            </div>
+
+            <div class="game-shell" id="game-shell">
+              <div class="event-toast" id="event-toast"></div>
+              <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+              <div class="mobile-controls" id="mobile-controls">
+                <div class="controls-grid">
+                  <div class="empty"></div>
+                  <div class="control-btn" data-control="up">↑</div>
+                  <div class="empty"></div>
+
+                  <div class="control-btn" data-control="left">←</div>
+                  <div class="control-btn jump-btn" data-control="jump">⤒</div>
+                  <div class="control-btn" data-control="right">→</div>
+
+                  <div class="empty"></div>
+                  <div class="control-btn" data-control="down">↓</div>
+                  <div class="empty"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn-secondary" data-back="instructions">Back</button>
+              <button class="btn-secondary" id="restart-game-btn">Restart Game</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-win">
+          <div class="card center">
+            <div>
+              <div class="chaos">victory unlocked</div>
+              <h1>Congratulations, ${state.bfName} 🎉</h1>
+              <p class="big">
+                You survived the birthday chaos and won the game.
+                Which means you have officially earned your present, ${state.petName}.
+              </p>
+              <div class="present-box">
+                <div class="present-lid"></div>
+              </div>
+              <h2 style="margin-top:24px">${state.presentText}</h2>
+              <p class="small">Placeholder text for now. We can replace this once the game is perfect.</p>
+              <div class="btn-row">
+                <button class="btn-secondary" data-back="select">Play Another Game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const screens = {
+      welcome: document.getElementById('screen-welcome'),
+      memories: document.getElementById('screen-memories'),
+      ready: document.getElementById('screen-ready'),
+      select: document.getElementById('screen-select'),
+      instructions: document.getElementById('screen-instructions'),
+      game: document.getElementById('screen-game'),
+      win: document.getElementById('screen-win')
+    };
+
+    const instructionTitle = document.getElementById('instruction-title');
+    const instructionBody = document.getElementById('instruction-body');
+    const startGameBtn = document.getElementById('start-game-btn');
+    const restartGameBtn = document.getElementById('restart-game-btn');
+    const hudTitle = document.getElementById('hud-title');
+    const hudStatus = document.getElementById('hud-status');
+    const eventToast = document.getElementById('event-toast');
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const mobileControls = document.getElementById('mobile-controls');
+    const gameShell = document.getElementById('game-shell');
+
+    const playerImg = new Image();
+    playerImg.src = state.playerSprite;
+
+    const chaserImg = new Image();
+    chaserImg.src = state.chaserSprite;
+
+    function showToast(text){
+      eventToast.textContent = text;
+      eventToast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        eventToast.classList.remove('show');
+      }, 3200);
+    }
+
+    function showScreen(name){
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      state.currentScreen = name;
+      if(name !== 'game') stopLoop();
+      clearMatchUI();
+    }
+
+    app.addEventListener('click', (e) => {
+      const next = e.target.getAttribute('data-next');
+      const back = e.target.getAttribute('data-back');
+      const game = e.target.getAttribute('data-game');
+
+      if(next) showScreen(next);
+
+      if(back){
+        if(back === 'instructions') buildInstructions();
+        showScreen(back);
+      }
+
+      if(game){
+        state.chosenGame = game;
+        buildInstructions();
+        showScreen('instructions');
+      }
+    });
+
+    function buildInstructions(){
+      if(state.chosenGame === 'collector'){
+        instructionTitle.textContent = 'Candle Run';
+        instructionBody.innerHTML = `
+          <p><strong>Player:</strong> ${state.playerName}</p>
+          <p><strong>Goal:</strong> Collect <strong>31 cakes</strong>.</p>
+          <p><strong>Controls:</strong> Arrow keys / WASD / mobile arrows.</p>
+          <p><strong>Rules:</strong> Only <strong>one cake appears at a time</strong>. Faith will chase you and take your can. Avoid the enemies.</p>
+          <p><strong>Lives:</strong> You get <strong>3 lives</strong>.</p>
+          <p><strong>Twist:</strong> One enemy actively chases you.</p>
+        `;
+      }
+
+      if(state.chosenGame === 'platform'){
+        instructionTitle.textContent = 'Memory Jump';
+        instructionBody.innerHTML = `
+          <p><strong>Player:</strong> ${state.playerName}</p>
+          <p><strong>Goal:</strong> Get your birthday cake at the end! 🎂</p>
+          <p><strong>Controls:</strong> Left/Right or A/D to move, Space/Arrow Up/W or mobile jump to jump.</p>
+          <p><strong>Twist:</strong> Hit memory boxes from below to reveal story moments from previous years.</p>
+        `;
+      }
+
+      if(state.chosenGame === 'match'){
+        instructionTitle.textContent = 'Charm Match Challenge';
+        instructionBody.innerHTML = `
+          <p><strong>Player:</strong> ${state.playerName}</p>
+          <p><strong>Goal:</strong> Match all the card pairs before the timer runs out.</p>
+          <p><strong>Controls:</strong> Tap or click the cards.</p>
+          <p><strong>Twist:</strong> Every wrong guess costs time. The cards know the truth. You just have to find it. 😉</p>
+        `;
+      }
+    }
+
+    startGameBtn.addEventListener('click', () => {
+      showScreen('game');
+      startChosenGame();
+    });
+
+    restartGameBtn.addEventListener('click', () => {
+      startChosenGame();
+    });
+
+    function winGame(){
+      stopLoop();
+      clearMatchUI();
+      showScreen('win');
+    }
+
+    function setHud(title, status){
+      hudTitle.textContent = title;
+      hudStatus.textContent = status;
+    }
+
+    const keys = {};
+    const mobileInput = {
+      left:false,
+      right:false,
+      up:false,
+      down:false,
+      jump:false
+    };
+
+    window.addEventListener('keydown', e => { keys[e.key.toLowerCase()] = true; });
+    window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+    function bindControlPress(el, key){
+      const start = (e) => {
+        e.preventDefault();
+        mobileInput[key] = true;
+        el.classList.add('pressed');
+      };
+      const end = (e) => {
+        e.preventDefault();
+        mobileInput[key] = false;
+        el.classList.remove('pressed');
+      };
+
+      el.addEventListener('touchstart', start, {passive:false});
+      el.addEventListener('touchend', end, {passive:false});
+      el.addEventListener('touchcancel', end, {passive:false});
+      el.addEventListener('mousedown', start);
+      el.addEventListener('mouseup', end);
+      el.addEventListener('mouseleave', end);
+    }
+
+    mobileControls.querySelectorAll('[data-control]').forEach(btn => {
+      bindControlPress(btn, btn.dataset.control);
+    });
+
+    function isLeftPressed(){
+      return keys['arrowleft'] || keys['a'] || mobileInput.left;
+    }
+    function isRightPressed(){
+      return keys['arrowright'] || keys['d'] || mobileInput.right;
+    }
+    function isUpPressed(){
+      return keys['arrowup'] || keys['w'] || mobileInput.up;
+    }
+    function isDownPressed(){
+      return keys['arrowdown'] || keys['s'] || mobileInput.down;
+    }
+    function isJumpPressed(){
+      return keys[' '] || keys['arrowup'] || keys['w'] || mobileInput.jump || mobileInput.up;
+    }
+
+    let animationId = null;
+    function stopLoop(){
+      if(animationId){
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+
+    function clearMatchUI(){
+      const existing = document.getElementById('memory-match-ui');
+      if(existing) existing.remove();
+      canvas.style.display = 'block';
+      mobileControls.style.display = window.innerWidth <= 850 ? 'block' : 'none';
+    }
+
+    function startChosenGame(){
+      stopLoop();
+      clearMatchUI();
+      eventToast.classList.remove('show');
+      if(state.chosenGame === 'collector') startCollectorGame();
+      if(state.chosenGame === 'platform') startPlatformGame();
+      if(state.chosenGame === 'match') startMemoryMatchGame();
+    }
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+    function dist(ax, ay, bx, by){ return Math.hypot(ax - bx, ay - by); }
+
+    function drawBackgroundGrid(){
+      ctx.fillStyle = '#120406';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1;
+      for(let x=0; x<canvas.width; x+=40){
+        ctx.beginPath();
+        ctx.moveTo(x,0);
+        ctx.lineTo(x,canvas.height);
+        ctx.stroke();
+      }
+      for(let y=0; y<canvas.height; y+=40){
+        ctx.beginPath();
+        ctx.moveTo(0,y);
+        ctx.lineTo(canvas.width,y);
+        ctx.stroke();
+      }
+    }
+
+    function drawText(text, x, y, size=24, color='#ffe7ea', align='left'){
+      ctx.fillStyle = color;
+      ctx.font = `700 ${size}px Inter, Arial, sans-serif`;
+      ctx.textAlign = align;
+      ctx.fillText(text, x, y);
+    }
+
+    function drawPlayerSprite(x, y, size){
+      if(playerImg.complete){
+        ctx.drawImage(playerImg, x - size / 2, y - size / 2, size, size);
+      } else {
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawChaserSprite(x, y, size){
+      if(chaserImg.complete){
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(chaserImg, x - size / 2, y - size / 2, size, size);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#ff4e73';
+        ctx.beginPath();
+        ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawCake(x, y, scale = 1){
+      const w = 26 * scale;
+      const h = 24 * scale;
+      ctx.fillStyle = '#d62b48';
+      ctx.fillRect(x - w/2, y - h/2 + 8*scale, w, h - 8*scale);
+      ctx.fillStyle = '#ffe7ea';
+      ctx.fillRect(x - w/2 + 4*scale, y - h/2 + 2*scale, w - 8*scale, 8*scale);
+      ctx.fillStyle = '#ffd166';
+      ctx.fillRect(x - 2*scale, y - h/2 - 6*scale, 4*scale, 10*scale);
+      ctx.beginPath();
+      ctx.arc(x, y - h/2 - 8*scale, 4*scale, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    function startCollectorGame(){
+      canvas.style.display = 'block';
+      mobileControls.style.display = window.innerWidth <= 850 ? 'block' : 'none';
+
+      const player = { x:canvas.width/2, y:canvas.height/2, r:24, speed:4.3 };
+      let lives = 3;
+      let collected = 0;
+      const targetCount = 31;
+      let hitCooldown = 0;
+
+      let currentCake = spawnCake();
+
+      const enemies = Array.from({length: 7}, () => ({
+        x: rand(80, canvas.width - 80),
+        y: rand(80, canvas.height - 80),
+        r: 22,
+        vx: rand(-3.2, 3.2),
+        vy: rand(-3.2, 3.2)
+      }));
+
+      const hunter = {
+        x: rand(80, canvas.width - 80),
+        y: rand(80, canvas.height - 80),
+        r: 26,
+        speed: 2.35
+      };
+
+      setHud('Candle Run', `Lives: ${lives} • Cakes: ${collected}/${targetCount}`);
+
+      function spawnCake(){
+        return {
+          x: rand(60, canvas.width - 60),
+          y: rand(60, canvas.height - 60),
+          r: 22
+        };
+      }
+
+      function loseLife(){
+        lives--;
+        player.x = canvas.width/2;
+        player.y = canvas.height/2;
+        hitCooldown = 70;
+
+        if(lives <= 0){
+          lives = 3;
+          collected = 0;
+          currentCake = spawnCake();
+          hunter.x = rand(80, canvas.width - 80);
+          hunter.y = rand(80, canvas.height - 80);
+          setHud('Candle Run', 'No lives left. Restarted at 0/31.');
+        } else {
+          setHud('Candle Run', `Hit! Lives: ${lives} • Cakes: ${collected}/${targetCount}`);
+        }
+      }
+
+      function loop(){
+        drawBackgroundGrid();
+
+        let dx = 0, dy = 0;
+        if(isLeftPressed()) dx -= 1;
+        if(isRightPressed()) dx += 1;
+        if(isUpPressed()) dy -= 1;
+        if(isDownPressed()) dy += 1;
+
+        if(dx || dy){
+          const mag = Math.hypot(dx,dy) || 1;
+          player.x += (dx / mag) * player.speed;
+          player.y += (dy / mag) * player.speed;
+        }
+
+        player.x = clamp(player.x, player.r, canvas.width - player.r);
+        player.y = clamp(player.y, player.r, canvas.height - player.r);
+
+        if(dist(player.x, player.y, currentCake.x, currentCake.y) < player.r + currentCake.r){
+          collected++;
+          if(collected >= targetCount){
+            winGame();
+            return;
+          }
+          currentCake = spawnCake();
+          setHud('Candle Run', `Lives: ${lives} • Cakes: ${collected}/${targetCount}`);
+        }
+
+        if(hitCooldown > 0) hitCooldown--;
+
+        enemies.forEach(en => {
+          en.x += en.vx;
+          en.y += en.vy;
+
+          if(en.x < en.r || en.x > canvas.width - en.r) en.vx *= -1;
+          if(en.y < en.r || en.y > canvas.height - en.r) en.vy *= -1;
+
+          if(hitCooldown === 0 && dist(player.x, player.y, en.x, en.y) < player.r + en.r){
+            loseLife();
+          }
+
+          ctx.fillStyle = '#7c1023';
+          ctx.beginPath();
+          ctx.arc(en.x, en.y, en.r, 0, Math.PI*2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ff8ea1';
+          ctx.beginPath();
+          ctx.arc(en.x - 6, en.y - 4, 3, 0, Math.PI*2);
+          ctx.arc(en.x + 6, en.y - 4, 3, 0, Math.PI*2);
+          ctx.fill();
+        });
+
+        const angle = Math.atan2(player.y - hunter.y, player.x - hunter.x);
+        hunter.x += Math.cos(angle) * hunter.speed;
+        hunter.y += Math.sin(angle) * hunter.speed;
+        hunter.x = clamp(hunter.x, hunter.r, canvas.width - hunter.r);
+        hunter.y = clamp(hunter.y, hunter.r, canvas.height - hunter.r);
+
+        if(hitCooldown === 0 && dist(player.x, player.y, hunter.x, hunter.y) < player.r + hunter.r){
+          loseLife();
+        }
+
+        drawChaserSprite(hunter.x, hunter.y, 54);
+        drawCake(currentCake.x, currentCake.y, 1.2);
+        drawPlayerSprite(player.x, player.y, hitCooldown > 0 ? 42 : 48);
+
+        drawText(`${state.playerName}`, 20, 34, 20, '#ffd166');
+        drawText(`Lives ${lives} • Cakes ${collected}/${targetCount}`, 20, 62, 22, '#ffe7ea');
+
+        animationId = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    function startPlatformGame(){
+      canvas.style.display = 'block';
+      mobileControls.style.display = window.innerWidth <= 850 ? 'block' : 'none';
+
+      const gravity = 0.66;
+      const worldWidth = 5200;
+      let cameraX = 0;
+
+      const player = {
+        x: 100, y: 480, w: 38, h: 48,
+        vx: 0, vy: 0,
+        speed: 4.6,
+        jumpPower: -13.4,
+        onGround: false,
+        jumpLock: false
+      };
+
+      const grounds = [
+        {x:0, y:570, w:420, h:150},
+        {x:500, y:520, w:170, h:200},
+        {x:760, y:455, w:150, h:265},
+        {x:1010, y:540, w:180, h:180},
+        {x:1280, y:470, w:170, h:250},
+        {x:1540, y:400, w:160, h:320},
+        {x:1780, y:520, w:180, h:200},
+        {x:2040, y:450, w:170, h:270},
+        {x:2290, y:380, w:160, h:340},
+        {x:2520, y:500, w:180, h:220},
+        {x:2790, y:430, w:190, h:290},
+        {x:3080, y:520, w:220, h:200},
+        {x:3370, y:470, w:230, h:250},
+        {x:3680, y:390, w:180, h:330},
+        {x:3920, y:520, w:210, h:200},
+        {x:4200, y:450, w:170, h:270},
+        {x:4440, y:360, w:170, h:360},
+        {x:4680, y:500, w:180, h:220},
+        {x:4920, y:430, w:220, h:290}
+      ];
+
+      const spikes = [
+        {x:440, y:548, w:40, h:22},
+        {x:1220, y:518, w:44, h:22},
+        {x:2485, y:478, w:42, h:22},
+        {x:3320, y:498, w:45, h:22},
+        {x:3880, y:498, w:45, h:22},
+        {x:4640, y:478, w:45, h:22}
+      ];
+
+      const checkpoints = [
+        {x:1080, y:500},
+        {x:2100, y:410},
+        {x:3120, y:480},
+        {x:4180, y:410}
+      ];
+
+      const memoryBoxes = [
+        {x:620, y:450, w:40, h:40, used:false, bounce:0, text: state.memoryEvents[0]},
+        {x:1660, y:330, w:40, h:40, used:false, bounce:0, text: state.memoryEvents[1]},
+        {x:2860, y:360, w:40, h:40, used:false, bounce:0, text: state.memoryEvents[2]}
+      ];
+
+      let checkpoint = {x:100, y:480};
+      let lives = 3;
+
+      const cake = {x:5050, y:360, w:76, h:76};
+
+      setHud('Memory Jump', `Lives: ${lives}`);
+
+      function overlap(a,b){
+        return a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+      }
+
+      function respawn(msg){
+        lives--;
+        if(lives <= 0){
+          lives = 3;
+          checkpoint = {x:100, y:480};
+          memoryBoxes.forEach(box => {
+            box.used = false;
+            box.bounce = 0;
+          });
+          setHud('Memory Jump', 'No lives left. Restarting run.');
+        } else {
+          setHud('Memory Jump', `${msg} Lives: ${lives}`);
+        }
+        player.x = checkpoint.x;
+        player.y = checkpoint.y;
+        player.vx = 0;
+        player.vy = 0;
+      }
+
+      function loop(){
+        drawBackgroundGrid();
+
+        if(isLeftPressed()) player.vx = -player.speed;
+        else if(isRightPressed()) player.vx = player.speed;
+        else player.vx *= 0.78;
+
+        const jumpPressed = isJumpPressed();
+        if(jumpPressed && player.onGround && !player.jumpLock){
+          player.vy = player.jumpPower;
+          player.onGround = false;
+          player.jumpLock = true;
+        }
+        if(!jumpPressed) player.jumpLock = false;
+
+        player.vy += gravity;
+        player.x += player.vx;
+        player.y += player.vy;
+        player.onGround = false;
+
+        grounds.forEach(g => {
+          const prevBottom = player.y + player.h - player.vy;
+          if(overlap(player, g)){
+            if(prevBottom <= g.y + 14 && player.vy >= 0){
+              player.y = g.y - player.h;
+              player.vy = 0;
+              player.onGround = true;
+            }
+          }
+        });
+
+        spikes.forEach(s => {
+          if(overlap(player, s)){
+            respawn('Spike hit.');
+          }
+        });
+
+        checkpoints.forEach(cp => {
+          if(Math.abs(player.x - cp.x) < 36){
+            checkpoint = {x: cp.x, y: cp.y};
+          }
+        });
+
+        memoryBoxes.forEach(box => {
+          if(box.bounce > 0) box.bounce -= 0.8;
+
+          const hitFromBelow =
+            player.vy < 0 &&
+            player.x + player.w > box.x &&
+            player.x < box.x + box.w &&
+            player.y <= box.y + box.h + 10 &&
+            player.y >= box.y;
+
+          if(hitFromBelow && !box.used){
+            box.used = true;
+            box.bounce = 12;
+            showToast(box.text);
+            setHud('Memory Jump', 'Memory unlocked!');
+            player.vy = 1.5;
+          }
+        });
+
+        if(player.y > canvas.height + 180){
+          respawn('You fell.');
+        }
+
+        if(overlap(player, cake)){
+          winGame();
+          return;
+        }
+
+        player.x = clamp(player.x, 0, worldWidth - player.w);
+        cameraX = clamp(player.x - canvas.width * 0.35, 0, worldWidth - canvas.width);
+
+        ctx.save();
+        ctx.translate(-cameraX, 0);
+
+        grounds.forEach(g => {
+          ctx.fillStyle = '#5f0d1d';
+          ctx.fillRect(g.x, g.y, g.w, g.h);
+        });
+
+        checkpoints.forEach(cp => {
+          ctx.fillStyle = 'rgba(255,209,102,.35)';
+          ctx.fillRect(cp.x - 4, cp.y - 60, 8, 60);
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.moveTo(cp.x + 4, cp.y - 60);
+          ctx.lineTo(cp.x + 38, cp.y - 46);
+          ctx.lineTo(cp.x + 4, cp.y - 32);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        memoryBoxes.forEach(box => {
+          const bounceY = Math.sin(box.bounce * 0.35) * 8;
+          ctx.fillStyle = box.used ? '#9b6d19' : '#ffd166';
+          ctx.fillRect(box.x, box.y - bounceY, box.w, box.h);
+          ctx.fillStyle = '#7a0f20';
+          ctx.fillRect(box.x + 6, box.y + 6 - bounceY, box.w - 12, box.h - 12);
+          ctx.fillStyle = '#fff0f3';
+          ctx.font = '700 22px Inter, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('?', box.x + box.w/2, box.y + 28 - bounceY);
+        });
+
+        spikes.forEach(s => {
+          ctx.fillStyle = '#c11c39';
+          for(let i = 0; i < s.w; i += 10){
+            ctx.beginPath();
+            ctx.moveTo(s.x + i, s.y + s.h);
+            ctx.lineTo(s.x + i + 5, s.y);
+            ctx.lineTo(s.x + i + 10, s.y + s.h);
+            ctx.closePath();
+            ctx.fill();
+          }
+        });
+
+        drawCake(cake.x + cake.w/2, cake.y + cake.h/2, 1.8);
+        drawPlayerSprite(player.x + player.w/2, player.y + player.h/2, 54);
+
+        ctx.restore();
+
+        drawText(`${state.playerName}`, 20, 34, 20, '#ffd166');
+        drawText(`Lives ${lives}`, 20, 62, 22, '#ffe7ea');
+
+        animationId = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    function startMemoryMatchGame(){
+      canvas.style.display = 'none';
+      mobileControls.style.display = 'none';
+
+      const pairs = [
+        'Ik ben lief',
+        'Ik ben knap',
+        'Ik ben zorgzaam',
+        'Ik ben pabebe',
+        'Ik ben bijzonder',
+        'Ik ben heel geliefd'
+      ];
+
+      const cards = [...pairs, ...pairs]
+        .map((label, i) => ({ id: `${label}-${i}-${Math.random()}`, label, matched:false }))
+        .sort(() => Math.random() - 0.5);
+
+      let first = null;
+      let second = null;
+      let lock = false;
+      let matchedCount = 0;
+      let timeLeft = 45;
+      let timerId = null;
+
+      const matchUI = document.createElement('div');
+      matchUI.id = 'memory-match-ui';
+      matchUI.className = 'match-wrap';
+      matchUI.innerHTML = `
+        <div class="match-top">
+          <div class="chaos">flip responsibly</div>
+          <h2>Charm Match Challenge</h2>
+          <p class="match-note" id="match-note">Match the pairs and reveal all the reasons you're loved.</p>
+        </div>
+        <div class="match-grid" id="match-grid"></div>
+      `;
+
+      gameShell.appendChild(matchUI);
+
+      const grid = document.getElementById('match-grid');
+      const note = document.getElementById('match-note');
+
+      function updateHud(){
+        setHud('Charm Match Challenge', `Time: ${timeLeft}s • Matches: ${matchedCount}/${pairs.length}`);
+      }
+
+      function renderCards(){
+        grid.innerHTML = '';
+        cards.forEach(card => {
+          const btn = document.createElement('button');
+          btn.className = 'match-card';
+          if(card === first || card === second) btn.classList.add('flipped');
+          if(card.matched) btn.classList.add('matched');
+          btn.setAttribute('data-id', card.id);
+          btn.innerHTML = `
+            <div class="match-card-inner">
+              <div class="match-face match-front">?</div>
+              <div class="match-face match-back">${card.label}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => flipCard(card));
+          grid.appendChild(btn);
+        });
+      }
+
+      function finishLoss(message){
+        clearInterval(timerId);
+        timerId = null;
+        note.textContent = message;
+        setHud('Charm Match Challenge', message);
+      }
+
+      function finishWin(){
+        clearInterval(timerId);
+        timerId = null;
+        note.textContent = 'Alle paren gevonden. Birthday brain activated.';
+        setTimeout(() => {
+          winGame();
+        }, 700);
+      }
+
+      function flipCard(card){
+        if(lock || card.matched || card === first || timeLeft <= 0) return;
+
+        if(!first){
+          first = card;
+          renderCards();
+          return;
+        }
+
+        second = card;
+        renderCards();
+        lock = true;
+
+        if(first.label === second.label){
+          first.matched = true;
+          second.matched = true;
+          matchedCount++;
+          note.textContent = `${first.label} ❤️`;
+          showToast(`${first.label} ❤️`);
+          first = null;
+          second = null;
+          lock = false;
+          updateHud();
+
+          if(matchedCount === pairs.length){
+            finishWin();
+          } else {
+            renderCards();
+          }
+        } else {
+          timeLeft = Math.max(0, timeLeft - 3);
+          note.textContent = 'Verkeerd paar. 3 seconden kwijt.';
+          updateHud();
+          setTimeout(() => {
+            first = null;
+            second = null;
+            lock = false;
+            renderCards();
+
+            if(timeLeft <= 0){
+              finishLoss('Tijd is op. Restart en probeer opnieuw.');
+            }
+          }, 800);
+        }
+      }
+
+      updateHud();
+      renderCards();
+
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateHud();
+        if(timeLeft <= 0){
+          clearInterval(timerId);
+          timerId = null;
+          note.textContent = 'Tijd is op. Restart en probeer opnieuw.';
+          lock = true;
+          updateHud();
+        }
+      }, 1000);
+    }
+  })();
+  </script>
+</body>
+</html>
